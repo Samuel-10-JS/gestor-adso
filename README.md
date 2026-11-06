@@ -1,59 +1,124 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# Gestor ADSO (`gestor-adso`)
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+## 📋 1. Nombre y Propósito del Proyecto
+* **Nombre del proyecto:** `gestor-adso`
+* **Propósito del proyecto:** Sistema integral de gestión y administración para el programa **ADSO** (Análisis y Desarrollo de Software), desarrollado con **PHP** y el framework **Laravel**. Su objetivo es facilitar el control de fichas, aprendices, instructores, actividades, proyectos formativos y evidencias dentro del proceso de formación técnica.
 
-## About Laravel
+---
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## 🛠️ 2. Herramientas y Versiones Reales
+El proyecto utiliza las siguientes tecnologías, entornos y versiones oficiales:
+* **PHP:** `^8.2` (Lenguaje de programación backend)
+* **Laravel Framework:** `^12.0` (Framework principal PHP)
+* **Visual Studio Code (VS Code):** Editor de código fuente principal.
+* **Node.js & NPM:** Entorno de ejecución para JavaScript y gestión de paquetes frontend.
+* **Vite:** `^7.0.7` (Empaquetador y servidor de desarrollo frontend ultra rápido).
+* **Tailwind CSS:** `^4.0.0` (Framework de diseño CSS).
+* **Base de Datos:** SQLite (predeterminada en desarrollo, compatible con MySQL / PostgreSQL).
+* **Control de versiones:** Git / GitHub.
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+---
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## ⚙️ 3. Pasos de Instalación y Configuración del `.env`
 
-## Learning Laravel
+Sigue estos pasos detallados para clonar, instalar y configurar el entorno de desarrollo local:
 
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework. You can also check out [Laravel Learn](https://laravel.com/learn), where you will be guided through building a modern Laravel application.
+1. **Clonar o abrir el repositorio en tu entorno local:**
+   Ubícate en la carpeta raíz del proyecto (`gestor-adso`).
 
-If you don't feel like reading, [Laracasts](https://laracasts.com) can help. Laracasts contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
+2. **Instalar las dependencias de Backend (PHP / Composer):**
+   ```bash
+   composer install
+   ```
 
-## Laravel Sponsors
+3. **Instalar las dependencias de Frontend (Node.js / NPM):**
+   ```bash
+   npm install
+   ```
 
-We would like to extend our thanks to the following sponsors for funding Laravel development. If you are interested in becoming a sponsor, please visit the [Laravel Partners program](https://partners.laravel.com).
+4. **Configurar el archivo de variables de entorno (`.env`):**
+   Duplica el archivo de configuración de ejemplo `.env.example` y nómbralo `.env`:
+   ```bash
+   cp .env.example .env
+   ```
+   *(En Windows PowerShell: `Copy-Item .env.example .env`)*
 
-### Premium Partners
+5. **Generar la clave de encriptación de la aplicación Laravel:**
+   Esta clave es obligatoria para la seguridad de sesiones y cifrado de datos:
+   ```bash
+   php artisan key:generate
+   ```
 
-- **[Vehikl](https://vehikl.com)**
-- **[Tighten Co.](https://tighten.co)**
-- **[Kirschbaum Development Group](https://kirschbaumdevelopment.com)**
-- **[64 Robots](https://64robots.com)**
-- **[Curotec](https://www.curotec.com/services/technologies/laravel)**
-- **[DevSquad](https://devsquad.com/hire-laravel-developers)**
-- **[Redberry](https://redberry.international/laravel-development)**
-- **[Active Logic](https://activelogic.com)**
+---
 
-## Contributing
+## 🗄️ 4. Creación de la Base de Datos y Ejecución de Migraciones
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+1. **Creación de la Base de Datos:**
+   * Si utilizas **SQLite** (por defecto en el proyecto), asegúrate de que exista el archivo de base de datos vacío:
+     ```bash
+     touch database/database.sqlite
+     ```
+     *(En Windows PowerShell: `New-Item database\database.sqlite -ItemType File -Force`)*
+   * Si utilizas **MySQL / MariaDB**, crea una base de datos vacía (ej. `gestor_adso`) y configura las credenciales en tu archivo `.env`:
+     ```env
+     DB_CONNECTION=mysql
+     DB_HOST=127.0.0.1
+     DB_PORT=3306
+     DB_DATABASE=gestor_adso
+     DB_USERNAME=root
+     DB_PASSWORD=
+     ```
 
-## Code of Conduct
+2. **Ejecución de Migraciones:**
+   Ejecuta el comando Artisan para crear las tablas necesarias en la base de datos (como `users`, `cache`, `jobs`, migraciones del sistema, etc.):
+   ```bash
+   php artisan migrate
+   ```
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+---
 
-## Security Vulnerabilities
+## 🚀 5. Cómo Ejecutar el Servidor y Puertos de Acceso
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+Para poner en marcha la aplicación en tu entorno local, necesitas levantar tanto el servidor backend como el frontend de desarrollo.
 
-## License
+### Puertos Predeterminados:
+* **Servidor Laravel (Backend):** `http://127.0.0.1:8000` (o `http://localhost:8000`)
+* **Servidor Vite (Frontend):** `http://localhost:5173`
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+### Comandos de Ejecución:
+
+* **Método Automatizado (Todo en uno con Concurrently):**
+  Puedes levantar todos los servicios (Laravel Serve, Vite, Colas, Logs) con un solo comando:
+  ```bash
+  composer run dev
+  ```
+
+* **Método Manual (Terminales Separadas):**
+  1. **Terminal 1 - Servidor Laravel:**
+     ```bash
+     php artisan serve
+     ```
+     *Esto iniciará el servidor backend en `http://127.0.0.1:8000`.*
+
+  2. **Terminal 2 - Compilación de Assets con Vite:**
+     ```bash
+     npm run dev
+     ```
+     *Esto iniciará el servidor de desarrollo frontend con recarga en vivo en `http://localhost:5173`.*
+
+---
+
+## 📸 6. Evidencias del Proceso
+
+*(Espacio reservado para adjuntar las capturas de pantalla requeridas)*
+
+1. **Captura de Versiones:**
+   * Evidencia de la versión de PHP (`php -v`), Composer (`composer --version`), Node.js (`node -v`) y VS Code.
+2. **Estructura del Proyecto en VS Code:**
+   * Captura del explorador de archivos de **VS Code** mostrando la estructura raíz de `gestor-adso`.
+3. **Configuración del `.env`:**
+   * Captura del archivo `.env` configurado correctamente.
+4. **Creación de Tablas y Base de Datos:**
+   * Captura de la consola ejecutando `php artisan migrate` mostrando las tablas migradas con éxito.
+5. **Ejecución del Servidor:**
+   * Captura del navegador mostrando la página de bienvenida de Laravel en `http://127.0.0.1:8000` y la consola con el servidor activo.
