@@ -1,91 +1,113 @@
-@extends('layouts.app')
+<x-app-layout>
+    <x-slot name="header">
+        <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            {{ __('Aprendices') }}
+        </h2>
+    </x-slot>
 
-@section('title', 'Aprendices')
+    <div class="py-12">
+        <div class="max-w-7xl mx-auto sm:px-6 lg:px-8">
+            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+                <div class="p-6 text-gray-900">
 
-@section('content')
+                    <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+                        <form method="GET" action="{{ route('aprendices.index') }}" class="flex flex-wrap items-end gap-2">
+                            <div>
+                                <x-input-label for="q" :value="__('Buscar')" />
+                                <x-text-input
+                                    id="q"
+                                    name="q"
+                                    type="text"
+                                    class="mt-1 block w-64"
+                                    value="{{ $q }}"
+                                    placeholder="{{ __('Nombre o documento') }}"
+                                />
+                            </div>
 
-<h1>Listado de Aprendices</h1>
+                            <x-primary-button>{{ __('Buscar') }}</x-primary-button>
 
-<div class="toolbar">
-    <a class="button" href="{{ route('aprendices.create') }}">
-        + Nuevo aprendiz
-    </a>
+                            @if ($q !== '')
+                                <a
+                                    href="{{ route('aprendices.index') }}"
+                                    class="text-sm text-gray-600 underline hover:text-gray-900 mb-2"
+                                >
+                                    {{ __('Limpiar') }}
+                                </a>
+                            @endif
+                        </form>
 
-    <form
-        class="search-form"
-        action="{{ route('aprendices.index') }}"
-        method="GET"
-    >
-        <input
-            type="text"
-            name="q"
-            value="{{ $q }}"
-            placeholder="Buscar por nombre o documento"
-        >
+                        @can('create', App\Models\Aprendiz::class)
+                            <a href="{{ route('aprendices.create') }}">
+                                <x-primary-button type="button">{{ __('+ Nuevo aprendiz') }}</x-primary-button>
+                            </a>
+                        @endcan
+                    </div>
 
-        <button type="submit">Buscar</button>
+                    <div class="overflow-x-auto">
+                        <table class="min-w-full divide-y divide-gray-200 text-sm">
+                            <thead class="bg-gray-50">
+                                <tr>
+                                    <th class="px-4 py-3 text-left font-medium text-gray-600">ID</th>
+                                    <th class="px-4 py-3 text-left font-medium text-gray-600">Nombre</th>
+                                    <th class="px-4 py-3 text-left font-medium text-gray-600">Documento</th>
+                                    <th class="px-4 py-3 text-left font-medium text-gray-600">Correo</th>
+                                    <th class="px-4 py-3 text-left font-medium text-gray-600">Ficha</th>
+                                    <th class="px-4 py-3 text-left font-medium text-gray-600">Acciones</th>
+                                </tr>
+                            </thead>
 
-        @if ($q !== '')
-            <a href="{{ route('aprendices.index') }}">
-                Limpiar
-            </a>
-        @endif
-    </form>
-</div>
+                            <tbody class="divide-y divide-gray-100">
+                                @forelse ($aprendices as $aprendiz)
+                                    <tr>
+                                        <td class="px-4 py-3">{{ $aprendiz->id }}</td>
+                                        <td class="px-4 py-3">{{ $aprendiz->nombre }}</td>
+                                        <td class="px-4 py-3">{{ $aprendiz->documento }}</td>
+                                        <td class="px-4 py-3">{{ $aprendiz->correo }}</td>
+                                        <td class="px-4 py-3">{{ $aprendiz->ficha_id ?? 'Sin ficha' }}</td>
+                                        <td class="px-4 py-3 whitespace-nowrap">
+                                            @can('update', $aprendiz)
+                                                <a
+                                                    href="{{ route('aprendices.edit', $aprendiz) }}"
+                                                    class="text-indigo-600 hover:text-indigo-900"
+                                                >
+                                                    Editar
+                                                </a>
+                                            @endcan
 
-<table>
-    <thead>
-        <tr>
-            <th>ID</th>
-            <th>Nombre</th>
-            <th>Documento</th>
-            <th>Correo</th>
-            <th>Ficha</th>
-            <th>Acciones</th>
-        </tr>
-    </thead>
+                                            @can('delete', $aprendiz)
+                                                <form
+                                                    action="{{ route('aprendices.destroy', $aprendiz) }}"
+                                                    method="POST"
+                                                    class="inline ms-3"
+                                                    onsubmit="return confirm('¿Eliminar este aprendiz?')"
+                                                >
+                                                    @csrf
+                                                    @method('DELETE')
 
-    <tbody>
-        @forelse ($aprendices as $aprendiz)
-            <tr>
-                <td>{{ $aprendiz->id }}</td>
-                <td>{{ $aprendiz->nombre }}</td>
-                <td>{{ $aprendiz->documento }}</td>
-                <td>{{ $aprendiz->correo }}</td>
-                <td>{{ $aprendiz->ficha_id ?? 'Sin ficha' }}</td>
-                <td class="actions">
-                    <a
-                        href="{{ route('aprendices.edit', $aprendiz) }}"
-                    >
-                        Editar
-                    </a>
+                                                    <button type="submit" class="text-red-600 hover:text-red-800">
+                                                        Eliminar
+                                                    </button>
+                                                </form>
+                                            @endcan
+                                        </td>
+                                    </tr>
+                                @empty
+                                    <tr>
+                                        <td colspan="6" class="px-4 py-3 text-gray-600">
+                                            {{ __('No hay aprendices registrados.') }}
+                                        </td>
+                                    </tr>
+                                @endforelse
+                            </tbody>
+                        </table>
+                    </div>
 
-                    <form
-                        action="{{ route('aprendices.destroy', $aprendiz) }}"
-                        method="POST"
-                        onsubmit="return confirm('¿Eliminar este aprendiz?')"
-                    >
-                        @csrf
-                        @method('DELETE')
+                    <div class="mt-6">
+                        {{ $aprendices->links() }}
+                    </div>
 
-                        <button type="submit" class="danger-button">
-                            Eliminar
-                        </button>
-                    </form>
-                </td>
-            </tr>
-        @empty
-            <tr>
-                <td colspan="6">
-                    No hay aprendices registrados.
-                </td>
-            </tr>
-        @endforelse
-    </tbody>
-</table>
-
-<div class="pagination">
-    {{ $aprendices->links() }}
-</div>
-
-@endsection
+                </div>
+            </div>
+        </div>
+    </div>
+</x-app-layout>

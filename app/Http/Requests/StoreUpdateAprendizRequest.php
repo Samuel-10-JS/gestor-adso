@@ -9,7 +9,7 @@ class StoreUpdateAprendizRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        // La autorización por roles se trabajará en semanas posteriores.
+        // Los permisos por rol se validan en AprendizController con AprendizPolicy.
         return true;
     }
 
