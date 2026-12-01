@@ -1,20 +1,24 @@
 <?php
 
-namespace App\Models;
+namespace Database\Factories;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
-use Illuminate\Database\Eloquent\Model;
+use App\Models\Aprendiz;
+use Illuminate\Database\Eloquent\Factories\Factory;
 
-class Aprendiz extends Model
+/**
+ * @extends Factory<Aprendiz>
+ */
+class AprendizFactory extends Factory
 {
-    use HasFactory;
+    protected $model = Aprendiz::class;
 
-    protected $table = 'aprendices';
-
-    protected $fillable = [
-        'nombre',
-        'documento',
-        'correo',
-        'ficha_id',
-    ];
+    public function definition(): array
+    {
+        return [
+            'nombre' => fake()->name(),
+            'documento' => fake()->unique()->numerify('##########'),
+            'correo' => fake()->unique()->safeEmail(),
+            'ficha_id' => fake()->numberBetween(1000, 9999),
+        ];
+    }
 }
